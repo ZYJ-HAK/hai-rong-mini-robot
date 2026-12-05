@@ -10,7 +10,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 文档版本 | README v1.6 |
+| 文档版本 | README v1.7 |
 | 编制日期 | 2026-12-05 |
 | 对应源码 | 远端 `main` / `1`，HEAD `f99a884` |
 | 状态 | 固件已编译、烧录并实机验证；网页遥控可运行但尚不成熟 |
@@ -208,7 +208,7 @@ eda-robotpro-main/
 - 短按与长按由 `Button` 的 `OnClick` / `OnLongPress` 各自触发，一次按下只产生一个事件。
 - 当前模式记入 NVS（`dog_mode/mode`），重启后恢复；读取值越界时回落到 `kAi`。
 
-> **口径冲突**：复刻指南 v1.3 记为「在 AI 与网页模式进入配网」，而远端 `dog_mode.cc` 的 `EnterProvisioning()` 对非 `kAi` 模式一律返回。本 README 以代码为准，见「待确认事项」第 5 条。
+> **口径已定（2026-12-05）**：以代码为准——**仅 AI 聊天模式**下长按 800 ms 进入配网，网页遥控与蓝牙音箱模式忽略并提示「长按配网仅在 AI 模式可用」。复刻指南 v1.3 记为「AI 与网页模式」，待其修订。
 
 ---
 
@@ -412,7 +412,7 @@ idf.py -p COMx flash monitor
 | 2 | 同批复刻台数 | 复刻指南 v1.1 起按单台口径统一；项目周实际为多台同批 | 台数以哪个为准 |
 | 3 | `DOG_ID` 机制 | 代码规范要求 `DOG_ID` + `configs/dogNN/`；实际代码无此实现，走资源文件 | 修订规范，或补齐实现 |
 | 4 | 源码基线 | 本 README 对应远端 `f99a884`，缺 `dog_key2.*` 与 `docs/modes.md` | 源码推送后重新校准相关章节 |
-| 5 | KEY2 长按行为 | 代码仅 `kAi` 模式生效；复刻指南 v1.3 记为 AI 与网页模式均可 | 以代码为准修订指南，或改代码放开网页模式 |
+| 5 | KEY2 长按行为（已裁定） | 2026-12-05 定案：仅 `kAi` 模式下长按 800 ms 进配网，网页与蓝牙模式忽略；复刻指南 v1.3 记为「AI 与网页模式」 | 复刻指南待修订，代码不再改动 |
 
 ---
 
@@ -426,4 +426,5 @@ idf.py -p COMx flash monitor
 | v1.3 | 2026-12-05 | 第二节补入单台物料平铺实拍图（`docs/images/robot-parts.jpg`），置于硬件构成表之前。 |
 | v1.4 | 2026-12-05 | 首页封面改用同批整机图（`robot-fleet.jpg`），原单机图（`robot-hero.jpg`）移至第十三节并改写图注，避免同图重复出现。 |
 | v1.5 | 2026-12-05 | 项目更名为 **HaiRong Mini Robot**：板级目录改 `hai-rong-mini-robot`、板型宏改 `CONFIG_BOARD_TYPE_HAI_RONG_MINI_ROBOT`、版本宏改 `HAI_RONG_MINI_ROBOT_VERSION`、类名改 `HaiRongMiniRobot`；早期自建的 `hairong-robot-mini` 变体板在本版仓库中移除。 |
+| v1.7 | 2026-12-05 | KEY2 长按行为定案：仅 AI 聊天模式进配网，网页与蓝牙模式忽略；第八节口径说明由「冲突」改为「已定」，待确认事项第 5 条标记已裁定。 |
 | v1.6 | 2026-12-05 | 确立双许可：固件 MIT、板级与硬件 GPL-3.0，新增 `LICENSING.md` 与 `LICENSE-GPL-3.0.txt`；第十七节改写为范围表；文档索引补入嘉立创 EDA Pro 工程 `hardware/HaiRong-Mini-Robot.epro2`。 |
