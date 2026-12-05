@@ -10,7 +10,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 文档版本 | README v1.5 |
+| 文档版本 | README v1.6 |
 | 编制日期 | 2026-12-05 |
 | 对应源码 | 远端 `main` / `1`，HEAD `f99a884` |
 | 状态 | 固件已编译、烧录并实机验证；网页遥控可运行但尚不成熟 |
@@ -377,16 +377,30 @@ idf.py -p COMx flash monitor
 | 通信协议 | `docs/websocket.md`、`docs/mqtt-udp.md` | 上游：WebSocket 与 MQTT+UDP |
 | 三种工作模式说明 | `docs/modes.md` | **待推送** |
 | 整机结构装配模型 | `3D/整体装配.step` | STEP AP214，19.5 MB；含底盘 2.1v 与四个脚，舵机与连杆未建模 |
+| 嘉立创 EDA Pro 工程 | `hardware/HaiRong-Mini-Robot.epro2` | 原理图、PCB 与工程配置，可直接在嘉立创 EDA Pro 打开 |
 | EDA Robot Pro 复刻指南 v1.3（命名早于本次改名） | 仓库外（Word 文档） | 物料、焊接、装配、烧录、配网、排查、验收全流程 |
 
 ---
 
 ## 十七、许可与上游声明
 
-- 本仓库 `LICENSE` 文件为 **MIT**，继承上游 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)（Copyright © 2025 深圳新智未来科技有限公司 及项目贡献者）。
-- 硬件工程来自嘉立创开源工程 **EDA-RobotPro**，其协议为 **GPL 3.0**；本仓库的板级代码与硬件设计文件如作为其衍生作品分发，需遵循 GPL 3.0。
-- 二者许可不同，分发前请确认适用条款。详见「待确认事项」第 1 条。
-- `docs/images/` 下四张照片为项目成员实拍，取自项目复盘材料，**已排除全部含人脸的画面**；仅用于本项目说明，不含第三方素材。
+本项目采用**双许可**，按范围划分，完整说明见 [`LICENSING.md`](LICENSING.md)。
+
+| 范围 | 具体内容 | 许可 | 全文 |
+|---|---|---|---|
+| 固件 · 上游与通用代码 | `main/` 下除板级目录外的代码，继承 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) | MIT | [`LICENSE`](LICENSE) |
+| 板级支持包 | `main/boards/hai-rong-mini-robot/` 下全部 `.cc` / `.h`、`config.h`、`config.json` | GPL-3.0 | [`LICENSE-GPL-3.0.txt`](LICENSE-GPL-3.0.txt) |
+| 硬件设计 | `hardware/HaiRong-Mini-Robot.epro2`、`3D/` 下 STEP 与打印件 | GPL-3.0 | 同上 |
+| 文档 | `README.md`、`LICENSING.md`、`docs/` | MIT | `LICENSE` |
+| 实拍图片 | `docs/images/` 四张 | 版权归拍摄者，仅授权本项目展示 | — |
+
+三条分发要点：
+
+1. 板级代码为 GPL-3.0，与 MIT 固件编译为同一个 `xiaozhi.bin` 后分发时，该二进制整体按 GPL-3.0 处理，须提供完整对应源码。「固件 MIT」只对上游部分保留声明。
+2. 仅用硬件设计文件自制整机时，衍生硬件设计同样按 GPL-3.0 分发。
+3. 硬件蓝本为嘉立创开源工程 **EDA-RobotPro**（GPL-3.0），本仓库板级与硬件部分与其保持一致。
+
+`docs/images/` 下四张照片为项目成员实拍，取自项目复盘材料，**已排除全部含人脸的画面**。
 
 ---
 
@@ -394,7 +408,7 @@ idf.py -p COMx flash monitor
 
 | 编号 | 事项 | 现状 | 需要裁定 |
 |---|---|---|---|
-| 1 | 许可口径冲突 | 仓库 `LICENSE` 为 MIT；复刻指南 v1.3 记产品协议为 GPL 3.0 | 统一为一种，或在 README 中明确分层（固件 MIT / 硬件与板级 GPL 3.0） |
+| 1 | 许可口径（已裁定） | 2026-12-05 定案：固件 MIT / 板级与硬件 GPL-3.0；`LICENSE`（MIT）+ `LICENSE-GPL-3.0.txt` + `LICENSING.md` 三份并存 | 无（如需改口径，同步改 `LICENSING.md`） |
 | 2 | 同批复刻台数 | 复刻指南 v1.1 起按单台口径统一；项目周实际为多台同批 | 台数以哪个为准 |
 | 3 | `DOG_ID` 机制 | 代码规范要求 `DOG_ID` + `configs/dogNN/`；实际代码无此实现，走资源文件 | 修订规范，或补齐实现 |
 | 4 | 源码基线 | 本 README 对应远端 `f99a884`，缺 `dog_key2.*` 与 `docs/modes.md` | 源码推送后重新校准相关章节 |
@@ -410,5 +424,6 @@ idf.py -p COMx flash monitor
 | v1.1 | 2026-12-05 | 补入实拍图片 3 张（整机封面、焊装主板、同批整机），新增 `docs/images/` 目录。图片取自项目复盘 PPT 的 17 张内嵌图，逐张筛选后剔除 11 张含人物画面，仅保留无人物实物照；长边压至 1600 px，单张 230–250 KB。 |
 | v1.2 | 2026-12-05 | 文档索引补入 `3D/整体装配.step`（整机结构装配模型），标注其覆盖范围与未建模件。 |
 | v1.3 | 2026-12-05 | 第二节补入单台物料平铺实拍图（`docs/images/robot-parts.jpg`），置于硬件构成表之前。 |
-| v1.5 | 2026-12-05 | 项目更名为 **HaiRong Mini Robot**：板级目录改 `hai-rong-mini-robot`、板型宏改 `CONFIG_BOARD_TYPE_HAI_RONG_MINI_ROBOT`、版本宏改 `HAI_RONG_MINI_ROBOT_VERSION`、类名改 `HaiRongMiniRobot`，并补入与上游 `HaiRong Robot Mini` 板的区分说明。 |
 | v1.4 | 2026-12-05 | 首页封面改用同批整机图（`robot-fleet.jpg`），原单机图（`robot-hero.jpg`）移至第十三节并改写图注，避免同图重复出现。 |
+| v1.5 | 2026-12-05 | 项目更名为 **HaiRong Mini Robot**：板级目录改 `hai-rong-mini-robot`、板型宏改 `CONFIG_BOARD_TYPE_HAI_RONG_MINI_ROBOT`、版本宏改 `HAI_RONG_MINI_ROBOT_VERSION`、类名改 `HaiRongMiniRobot`；早期自建的 `hairong-robot-mini` 变体板在本版仓库中移除。 |
+| v1.6 | 2026-12-05 | 确立双许可：固件 MIT、板级与硬件 GPL-3.0，新增 `LICENSING.md` 与 `LICENSE-GPL-3.0.txt`；第十七节改写为范围表；文档索引补入嘉立创 EDA Pro 工程 `hardware/HaiRong-Mini-Robot.epro2`。 |
