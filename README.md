@@ -7,10 +7,9 @@
 </p>
 <p align="center"><sub>同批复刻的整机：四自由度舵机、3D 打印底盘与脚、SSD1306 表情屏；硬件与固件完全一致，仅资源文件不同</sub></p>
 
-
 | 项 | 内容 |
 |---|---|
-| 文档版本 | README v1.7 |
+| 文档版本 | README v1.8 |
 | 编制日期 | 2026-12-05 |
 | 对应源码 | 远端 `main` / `1`，HEAD `f99a884` |
 | 状态 | 固件已编译、烧录并实机验证；网页遥控可运行但尚不成熟 |
@@ -29,6 +28,11 @@
 - 三种工作模式热切换：AI 聊天 / WiFi 网页遥控 / 蓝牙音箱
 - 网页遥控（同局域网 HTTP + 令牌鉴权）
 - BLE 音频接收（自定义 GATT 通道）
+
+**完整复刻指南**（v1.4，单台口径，物料→焊接→装配→编译→烧录→配网→自检→排查→验收）
+
+- 全文：[`docs/replication-guide.md`](docs/replication-guide.md)
+- 拆分版：[复刻教程（第四章）](docs/guide-build.md) · [产品概述、技术基线与源码状态](docs/guide-overview.md)
 
 **与上游的关系**
 
@@ -65,7 +69,6 @@
   <img src="docs/images/robot-board.jpg" alt="焊装完成的整机主板" width="430">
 </p>
 <p align="center"><sub>焊装完成的主板：ESP32-S3-WROOM-1 模组、AMS1117-5.0 / -3.3 双稳压、KEY1 / KEY2、舵机排针；FPC1 按要求留空</sub></p>
-
 
 ---
 
@@ -334,7 +337,6 @@ idf.py -p COMx flash monitor
 </p>
 <p align="center"><sub>单台整机：每台的硬件与固件都长这样，差异只在唤醒词、设备名与 OLED 表情等资源文件</sub></p>
 
-
 > **注意设计与实现的偏差**：项目早期设想用 `DOG_ID` + `configs/dogNN/` 目录做差异化，但当前代码中并不存在 `DOG_ID` 实现，也没有 `configs` 目录。差异化只走资源文件这一条路，不要按旧设计去找按编号分叉的配置。
 
 建议在机底贴上本机台账：设备名、唤醒词、IP 与令牌。多台同场时凭 IP 区分设备。
@@ -378,7 +380,9 @@ idf.py -p COMx flash monitor
 | 三种工作模式说明 | `docs/modes.md` | **待推送** |
 | 整机结构装配模型 | `3D/整体装配.step` | STEP AP214，19.5 MB；含底盘 2.1v 与四个脚，舵机与连杆未建模 |
 | 嘉立创 EDA Pro 工程 | `hardware/HaiRong-Mini-Robot.epro2` | 原理图、PCB 与工程配置，可直接在嘉立创 EDA Pro 打开 |
-| EDA Robot Pro 复刻指南 v1.3（命名早于本次改名） | 仓库外（Word 文档） | 物料、焊接、装配、烧录、配网、排查、验收全流程 |
+| **复刻指南 · 全文** | `docs/replication-guide.md` | v1.4 转写版，五章齐全；Word 原件在仓库外 |
+| **复刻指南 · 复刻教程** | `docs/guide-build.md` | 第四章单拆：物料、焊接顺序、结构装配、编译烧录、配网、自检、差异化、故障排查、验收 |
+| **复刻指南 · 概述与基线** | `docs/guide-overview.md` | 第一至三章与变更记录：产品定位、硬件与软件基线、源码状态、技术债 |
 
 ---
 
@@ -426,5 +430,6 @@ idf.py -p COMx flash monitor
 | v1.3 | 2026-12-05 | 第二节补入单台物料平铺实拍图（`docs/images/robot-parts.jpg`），置于硬件构成表之前。 |
 | v1.4 | 2026-12-05 | 首页封面改用同批整机图（`robot-fleet.jpg`），原单机图（`robot-hero.jpg`）移至第十三节并改写图注，避免同图重复出现。 |
 | v1.5 | 2026-12-05 | 项目更名为 **HaiRong Mini Robot**：板级目录改 `hai-rong-mini-robot`、板型宏改 `CONFIG_BOARD_TYPE_HAI_RONG_MINI_ROBOT`、版本宏改 `HAI_RONG_MINI_ROBOT_VERSION`、类名改 `HaiRongMiniRobot`；早期自建的 `hairong-robot-mini` 变体板在本版仓库中移除。 |
+| v1.8 | 2026-12-05 | 复刻指南 v1.4 转写为 Markdown 并入库：全文 docs/replication-guide.md，另拆出复刻教程（第四章）与概述基线两份；README 顶部与文档索引加入入口。 |
 | v1.7 | 2026-12-05 | KEY2 长按行为定案：仅 AI 聊天模式进配网，网页与蓝牙模式忽略；第八节口径说明由「冲突」改为「已定」，待确认事项第 5 条标记已裁定。 |
 | v1.6 | 2026-12-05 | 确立双许可：固件 MIT、板级与硬件 GPL-3.0，新增 `LICENSING.md` 与 `LICENSE-GPL-3.0.txt`；第十七节改写为范围表；文档索引补入嘉立创 EDA Pro 工程 `hardware/HaiRong-Mini-Robot.epro2`。 |
